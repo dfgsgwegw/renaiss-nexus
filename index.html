@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#080b10" />
+  <title>Renaiss Nexus Collector Intelligence</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <meta name="description" content="The AI interface for the Renaiss collector economy." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+
+
+<body>
+  <div class="aurora aurora-a"></div>
+  <div class="aurora aurora-b"></div>
+  <div class="noise"></div>
+
+  <header class="topbar">
+    <button class="brand" data-view="home">
+      <span class="brand-mark">×</span>
+      <span>RENAISS <b>NEXUS</b></span>
+    </button>
+
+    <nav class="nav">
+      <button class="nav-btn active" data-view="home">HOME</button>
+      <button class="nav-btn" data-view="deal">DEAL CHECK</button>
+      <button class="nav-btn" data-view="alerts">ALERTS</button>
+      <button class="nav-btn" data-view="game">PLAY</button>
+    </nav>
+
+    <div class="online-pill"><i></i> LIVE</div>
+  </header>
+
+  <main>
+    <section id="view-home" class="view active">
+      <div class="hero consumer-hero">
+        <div class="hero-copy">
+          <span class="eyebrow">YOUR COLLECTOR COPILOT</span>
+          <h1>Know the card.<br><em>Know the deal.</em></h1>
+          <p>Check offers, watch prices, catch market movement and understand graded cards without living on a dashboard.</p>
+
+          <div class="hero-actions">
+            <button class="primary-action" data-view="deal">CHECK A DEAL</button>
+            <button class="secondary-action" data-focus-chat>ASK NEXUS</button>
+          </div>
+        </div>
+
+        <div class="utility-grid">
+          <article class="utility-card cert-card">
+            <span class="card-tag">CERT INTELLIGENCE</span>
+            <h3>Check a graded card</h3>
+            <p>Enter a PSA, CGC or BGS certification number for an instant grounded explanation.</p>
+            <div class="inline-action">
+              <input id="certInput" placeholder="PSA52269439">
+              <button id="certCheckBtn">CHECK</button>
+            </div>
+          </article>
+
+          <article class="utility-card alert-card">
+            <span class="card-tag">TELEGRAM ALERTS</span>
+            <h3>Stop checking prices manually</h3>
+            <p>Set a target in Telegram. Nexus checks every hour and messages you when the condition is hit.</p>
+            <button class="wide-utility-btn" data-view="alerts">SEE ALERTS</button>
+          </article>
+        </div>
+      </div>
+
+      <section class="usecase-section">
+        <div class="usecase-title">
+          <span class="section-kicker">5 THINGS NEXUS DOES</span>
+          <h2>Built for the questions collectors actually ask.</h2>
+        </div>
+
+        <div class="usecase-grid">
+          <article class="usecase-card deal-color">
+            <span>01</span>
+            <h3>Deal Check</h3>
+            <p>Compare a seller offer with the available Renaiss reference and market activity.</p>
+            <button data-view="deal">CHECK OFFER</button>
+          </article>
+
+          <article class="usecase-card price-color">
+            <span>02</span>
+            <h3>Price Drop Watch</h3>
+            <p>Set a target price once. Get a Telegram alert when the reference reaches your level.</p>
+            <button data-view="alerts">SET WATCH</button>
+          </article>
+
+          <article class="usecase-card mover-color">
+            <span>03</span>
+            <h3>Market Mover Alerts</h3>
+            <p>Get notified when the live featured market snapshot changes instead of refreshing all day.</p>
+            <button data-view="alerts">ENABLE MOVERS</button>
+          </article>
+
+          <article class="usecase-card new-color">
+            <span>04</span>
+            <h3>New Card Radar</h3>
+            <p>Nexus detects new cards entering the featured Index snapshot and pushes them to Telegram.</p>
+            <button data-view="alerts">ENABLE RADAR</button>
+          </article>
+
+          <article class="usecase-card cert-color">
+            <span>05</span>
+            <h3>Cert Intelligence</h3>
+            <p>Drop a PSA, CGC or BGS cert and get card, grade and reference context in normal language.</p>
+            <button data-focus-cert>CHECK CERT</button>
+          </article>
+        </div>
+      </section>
+
+      <section class="chat-shell" id="nexus-chat">
+        <div class="chat-head">
+          <div>
+            <span class="section-kicker">NEXUS AI</span>
+            <h2>Ask like a collector</h2>
+          </div>
+          <span class="source-chip">Renaiss data when live facts are needed</span>
+        </div>
+
+        <div id="chatMessages" class="chat-messages">
+          <article class="msg assistant">
+            <div class="avatar">N</div>
+            <div class="msg-card">
+              <div class="msg-meta">NEXUS</div>
+              <div class="msg-text">Send me a card, cert number, seller offer or market question. I will check the relevant Renaiss data and answer directly.</div>
+            </div>
+          </article>
+        </div>
+
+        <form id="chatForm" class="composer">
+          <input id="chatInput" autocomplete="off" placeholder="Example: seller wants $900 for PSA52269439. Is that expensive?" />
+          <button type="submit">ASK NEXUS <span>↗</span></button>
+        </form>
+      </section>
+    </section>
+
+    <section id="view-deal" class="view">
+      <div class="page-intro compact-intro">
+        <span class="eyebrow">DEAL CHECK</span>
+        <h1>Before you pay.<br><em>Check the gap.</em></h1>
+        <p>Give Nexus the card or cert and the seller's asking price. It compares the offer with available Renaiss reference data.</p>
+      </div>
+
+      <div class="deal-layout">
+        <form id="dealForm" class="deal-panel">
+          <span class="section-kicker">OFFER DETAILS</span>
+          <label>CARD OR CERT</label>
+          <input id="dealCard" placeholder="PSA52269439 or Pikachu PSA 10" required>
+          <label>SELLER ASK IN USD</label>
+          <div class="price-input"><span>$</span><input id="dealPrice" type="number" min="0" step="0.01" placeholder="900" required></div>
+          <button type="submit" class="deal-submit">CHECK THIS DEAL ↗</button>
+        </form>
+
+        <div class="deal-story">
+          <span class="section-kicker">WHAT YOU GET</span>
+          <h2>Reference gap.<br>Recent context.<br>Plain English.</h2>
+          <p>Nexus does not promise profit or tell you a purchase is guaranteed. It shows how the ask sits against the available reference and explains what stands out.</p>
+          <div class="deal-example">
+            <small>EXAMPLE</small>
+            <strong>Seller ask $900</strong>
+            <span>Reference $760</span>
+            <b>18.4% above reference</b>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-alerts" class="view">
+      <div class="page-intro compact-intro">
+        <span class="eyebrow">TELEGRAM WATCHER</span>
+        <h1>Let Nexus watch.<br><em>You get the ping.</em></h1>
+        <p>The website is for research. Telegram is where the monitoring lives, so you do not need to keep this tab open.</p>
+      </div>
+
+      <div class="alert-grid">
+        <article class="alert-feature">
+          <span class="alert-icon">↓</span>
+          <h3>Price target</h3>
+          <p>Watch a card until its Renaiss reference reaches your target.</p>
+          <code>/watch Pikachu PSA 10 700</code>
+        </article>
+
+        <article class="alert-feature">
+          <span class="alert-icon">↗</span>
+          <h3>Market movers</h3>
+          <p>Get a message when the live featured card snapshot changes.</p>
+          <code>/movers_on</code>
+        </article>
+
+        <article class="alert-feature">
+          <span class="alert-icon">✦</span>
+          <h3>New card radar</h3>
+          <p>Get alerted when a card appears in the featured Index snapshot for the first time.</p>
+          <code>/radar_on</code>
+        </article>
+
+        <article class="alert-feature">
+          <span class="alert-icon">☀</span>
+          <h3>Daily pulse</h3>
+          <p>Receive one compact market pulse with movers and recent activity.</p>
+          <code>/daily_on</code>
+        </article>
+      </div>
+
+      <div class="telegram-menu-preview">
+        <div>
+          <span class="section-kicker">BOT COMMAND MENU</span>
+          <h2>Everything from Telegram.</h2>
+        </div>
+        <div class="command-list">
+          <code>/deal &lt;card or cert&gt; &lt;price&gt;</code>
+          <code>/cert &lt;PSA or CGC or BGS cert&gt;</code>
+          <code>/watch &lt;card&gt; &lt;target USD&gt;</code>
+          <code>/watchlist</code>
+          <code>/movers</code>
+          <code>/movers_on</code>
+          <code>/radar_on</code>
+          <code>/daily_on</code>
+          <code>/alerts_off</code>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-game" class="view">
+      <div class="game-layout">
+        <div class="game-copy">
+          <span class="eyebrow">COLLECTOR CHALLENGE</span>
+          <h1>FMV Duel.<br><em>Know the market.</em></h1>
+          <p>Two real indexed cards. Pick the one with the higher Renaiss OS Index reference value and build your streak.</p>
+
+          <div class="game-stats">
+            <div><small>SCORE</small><strong id="gameScore">0000</strong></div>
+            <div><small>STREAK</small><strong id="gameCombo">x0</strong></div>
+            <div><small>ROUND</small><strong id="gameTime">0/10</strong></div>
+          </div>
+
+          <button id="startGame" class="game-start">START FMV DUEL ↗</button>
+        </div>
+
+        <div class="game-panel">
+          <div class="game-panel-head">
+            <div><small>CHALLENGE</small><strong id="targetLabel">WHICH CARD IS WORTH MORE?</strong></div>
+            <span id="gameStatus">READY</span>
+          </div>
+          <div id="gameBoard" class="duel-board">
+            <div class="game-idle">LOAD LIVE CARDS TO PLAY</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>

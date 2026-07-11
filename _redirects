@@ -1,0 +1,6 @@
+/api/chat /.netlify/functions/chat 200
+/api/index-tool /.netlify/functions/index-tool 200
+/api/graded-image /.netlify/functions/graded-image 200
+/api/renaiss-tool /.netlify/functions/renaiss-tool 200
+/api/telegram /.netlify/functions/telegram 200
+/api/* /.netlify/functions/:splat 200

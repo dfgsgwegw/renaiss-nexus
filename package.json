@@ -1,0 +1,16 @@
+{
+  "name": "renaiss-nexus",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "netlify dev",
+    "start": "netlify dev"
+  },
+  "dependencies": {
+    "renaiss": "0.0.2",
+    "@netlify/blobs": "^10.0.10"
+  },
+  "devDependencies": {
+    "netlify-cli": "latest"
+  }
+}

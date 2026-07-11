@@ -1,0 +1,27 @@
+[build]
+  publish = "."
+  functions = "netlify/functions"
+
+  [build.environment]
+    SECRETS_SCAN_OMIT_KEYS = "GROQ_MODEL"
+
+[functions]
+  node_bundler = "esbuild"
+  external_node_modules = ["renaiss"]
+  included_files = ["knowledge/**"]
+
+[[redirects]]
+  from = "/api/*"
+  to = "/.netlify/functions/:splat"
+  status = 200
+
+[[headers]]
+  for = "/*"
+
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+[functions."alert-checker"]
+  schedule = "@hourly"
